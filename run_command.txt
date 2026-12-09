@@ -1,0 +1,18 @@
+source venv/bin/activate
+
+uvicorn app.main:app --reload
+
+
+
+
+
+
+curl -X POST "http://localhost:8000/token/refresh" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "refresh_token=YOUR_REFRESH_TOKEN"
+
+
+curl -X POST "http://localhost:8000/token" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "username=testuser" \
+     -d "password=testpassword" 
